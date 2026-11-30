@@ -1,6 +1,6 @@
 ---
 name: moduvoice-voice
-description: Make speech with ModuVoice (117 character voices: Korean standard plus Gyeongsang, Jeolla, Chungcheong and Pyongyang dialects, and English, Vietnamese, Chinese, Thai and Indonesian voices). Use when the user asks to turn a line or script into a voice that fits some use or mood, TTS, narration, an ad or anchor voice, a dialect voice, or says things like "음성으로 만들어", "내레이션", "성우 목소리", "TTS", "make this line in a voice that fits X". Works for humans with their own API key and for AI agents with an agent account.
+description: Make speech with ModuVoice (103 character voices: Korean standard plus Gyeongsang, Jeolla, Chungcheong and Pyongyang dialects, and English, Vietnamese, Chinese, Thai and Indonesian voices). Use when the user asks to turn a line or script into a voice that fits some use or mood, TTS, narration, an ad or anchor voice, a dialect voice, or says things like "음성으로 만들어", "내레이션", "성우 목소리", "TTS", "make this line in a voice that fits X". Works for humans with their own API key and for AI agents with an agent account.
 license: MIT
 compatibility: Needs the ModuVoice MCP server (https://api.moduvoice.com/mcp) or curl/HTTP access, and env MODUVOICE_API_KEY.
 ---
@@ -24,7 +24,7 @@ Is `MODUVOICE_API_KEY` set (and the MCP server connected)? Never print, log or c
 Find out, from the request or by asking one short question: what the audio is for (ad, news, audiobook, documentary, game character, announcement), the mood (warm, serious, bright), dialect (standard, Busan/Gyeongsang, Jeolla, Pyongyang) and gender if the user said so. Do not over-ask; if unclear, go with the best guess and offer alternatives.
 
 ### 3. Pick a voice
-Call `recommend_voice` with the situation (and `text` / `dialect` if known). Use `list_voices` to browse or verify an id. Never invent voice ids. Tell the user which voice you picked and why in one or two lines, and name one or two alternatives. If nothing fits, default to `sera` (standard Korean narration).
+Call `recommend_voice` with the situation (and `text` / `dialect` if known). Use `list_voices` to browse or verify an id. Never invent voice ids. Tell the user which voice you picked and why in one or two lines, and name one or two alternatives. If nothing fits, default to `jia` (standard Korean narration).
 
 ### 4. Create the audio
 - One line: `create_speech` with `voice` and `text` (1 to 500 characters of Korean text; the REST API calls this field `input`). It waits up to about 30 s and returns the audio URL.
@@ -75,10 +75,10 @@ curl -s -X POST https://api.moduvoice.com/api/v1/voices/recommend \
 curl -s -X POST https://api.moduvoice.com/api/v1/audio/speech \
   -H "Authorization: Bearer $MODUVOICE_API_KEY" -H "Content-Type: application/json" \
   -H "Idempotency-Key: $(uuidgen)" \
-  -d '{"voice":"sera","input":"안녕하세요, 모두보이스입니다."}'
+  -d '{"voice":"jia","input":"안녕하세요, 모두보이스입니다."}'
 
 # download
-mkdir -p audio && curl -s -o audio/hello-sera.mp3 "<items[0].url>"
+mkdir -p audio && curl -s -o audio/hello-jia.mp3 "<items[0].url>"
 ```
 
 Other endpoints: `GET /voices`, `POST /batches`, `GET /batches/{id}`, `GET /usage`, `GET /files?limit=&cursor=&type=&since=` (storage list), `GET /files/{id}`, `GET /files/{id}/download` (file bytes with the key), `GET /files/usage`, `DELETE /files/{id}`, `GET /billing/plans`, `GET /billing/crypto/currencies`, `POST /billing/crypto/payments {plan, pay_currency}`, `GET /billing/crypto/payments/{id}`, `POST /agents/signup`, `GET /agents/me`, `POST /agents/key/rotate`. Details: https://moduvoice.com/docs/api.md.
