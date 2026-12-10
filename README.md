@@ -1,6 +1,6 @@
 # ModuVoice for AI agents
 
-Korean AI text-to-speech for your coding agent: 135 character voices (125 Korean: standard plus Gyeongsang, Jeolla, Chungcheong and Pyongyang dialects; 10 foreign: English, Vietnamese, Chinese, Thai, Indonesian), 48 kHz. This repo has an MCP server config, one canonical skill, and per-tool setup for Claude Code, Codex, Cursor, Gemini CLI, VS Code Copilot, Windsurf and any MCP client. Korean version: [README.ko.md](README.ko.md).
+Korean AI text-to-speech for your coding agent: 138 character voices (128 Korean: standard plus Gyeongsang, Jeolla, Chungcheong and Pyongyang dialects; 10 foreign: English, Vietnamese, Chinese, Thai, Indonesian), 48 kHz. This repo has an MCP server config, one canonical skill, and per-tool setup for Claude Code, Codex, Cursor, Gemini CLI, VS Code Copilot, Windsurf and any MCP client. Korean version: [README.ko.md](README.ko.md).
 
 - Remote MCP server: `https://api.moduvoice.com/mcp` (Streamable HTTP, stateless)
 - Auth header: `Authorization: Bearer $MODUVOICE_API_KEY`
