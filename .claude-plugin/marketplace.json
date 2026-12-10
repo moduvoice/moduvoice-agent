@@ -6,7 +6,7 @@
     {
       "name": "moduvoice",
       "source": "./",
-      "description": "Korean TTS MCP server + skill (142 voices: Korean dialects + English, Vietnamese, Chinese, Thai, Indonesian)"
+      "description": "Korean TTS MCP server + skill (144 voices: Korean dialects + English, Vietnamese, Chinese, Thai, Indonesian)"
     }
   ]
 }
