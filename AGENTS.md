@@ -1,6 +1,6 @@
 # ModuVoice for any agent
 
-ModuVoice makes speech (144 character voices: 134 Korean - standard + Gyeongsang/Jeolla/Chungcheong/Pyongyang dialects - and 10 foreign voices in English, Vietnamese, Chinese, Thai and Indonesian, 48 kHz).
+ModuVoice makes speech (158 character voices: 134 Korean - standard + Gyeongsang/Jeolla/Chungcheong/Pyongyang dialects - and 24 foreign voices in English, Japanese, Chinese, Spanish, French, German, Portuguese, Italian, Russian, Vietnamese, Thai and Indonesian, 48 kHz).
 
 - MCP server: `https://api.moduvoice.com/mcp` (Streamable HTTP), header `Authorization: Bearer $MODUVOICE_API_KEY`.
 - Tools: `signup`, `account_status`, `list_voices`, `recommend_voice`, `create_speech`, `create_batch`, `get_batch`, `get_usage`, `list_files`, `get_file`, `get_file_download_url`, `get_storage_usage`, `list_plans`, `list_coins`, `buy_plan`, `get_payment`, `rotate_key`.
